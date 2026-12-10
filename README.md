@@ -106,3 +106,7 @@ GitHub Actions обеспечивает автоматизацию следую�
 ## Автор
 
 [OddinTorra](https://github.com/OddinTorra)
+
+## CI/CD
+
+Automated tests run on push and pull request.
