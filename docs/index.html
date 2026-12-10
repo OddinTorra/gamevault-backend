@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GameVault API - Documentation</title>
+
+  <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui.css">
+
+  <style>
+    body {
+      margin: 0;
+      background: #f5f7fb;
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      background: #111827;
+      color: white;
+      padding: 32px 5%;
+      border-bottom: 4px solid #8b5cf6;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 32px;
+    }
+
+    header p {
+      color: #a5b4fc;
+      margin-bottom: 0;
+    }
+
+    header a {
+      color: #c4b5fd;
+    }
+
+    .swagger-ui .topbar {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>GameVault API</h1>
+    <p>Video Game Collection - REST API</p>
+    <p>DevOps Lab 6 | Version 1.0.0</p>
+    <p>
+      <a href="https://github.com/OddinTorra/gamevault-backend">
+        GitHub Repository
+      </a>
+    </p>
+  </header>
+
+  <div id="swagger-ui"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui-bundle.js"></script>
+
+  <script>
+    window.onload = function () {
+      SwaggerUIBundle({
+        url: './openapi.yaml',
+        dom_id: '#swagger-ui',
+        deepLinking: true,
+        validatorUrl: null,
+        displayRequestDuration: true,
+        docExpansion: 'list',
+        presets: [
+          SwaggerUIBundle.presets.apis
+        ]
+      });
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+openapi: 3.0.3
+
+info:
+  title: GameVault API
+  version: 1.0.0
+  description: REST API для управления коллекцией видеоигр. Лабораторная работа 6 по DevOps.
+
+servers:
+  - url: http://127.0.0.1:3001
+    description: Docker server
+  - url: http://127.0.0.1:3000
+    description: Local Node.js server
+
+tags:
+  - name: System
+  - name: Games
+
+paths:
+  /health:
+    get:
+      tags: [System]
+      summary: Проверка состояния сервера
+      responses:
+        '200':
+          description: Сервер работает
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok
+                  service:
+                    type: string
+                    example: GameVault
+
+  /api/games:
+    get:
+      tags: [Games]
+      summary: Получить список игр
+      parameters:
+        - name: q
+          in: query
+          required: false
+          description: Поиск по названию, жанру или платформе
+          schema:
+            type: string
+          example: RPG
+      responses:
+        '200':
+          description: Список игр
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Game'
+
+    post:
+      tags: [Games]
+      summary: Добавить игру
+      requestBody:
+        $ref: '#/components/requestBodies/GameBody'
+      responses:
+        '201':
+          description: Игра добавлена
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Game'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+
+  /api/games/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        description: Уникальный идентификатор игры
+        schema:
+          type: string
+          format: uuid
+
+    get:
+      tags: [Games]
+      summary: Получить игру по ID
+      responses:
+        '200':
+          description: Игра найдена
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Game'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+    put:
+      tags: [Games]
+      summary: Обновить данные игры
+      requestBody:
+        $ref: '#/components/requestBodies/GameBody'
+      responses:
+        '200':
+          description: Игра обновлена
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Game'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+    delete:
+      tags: [Games]
+      summary: Удалить игру
+      responses:
+        '204':
+          description: Игра удалена
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+components:
+  schemas:
+    GameInput:
+      type: object
+      required: [title, genre, platform]
+      properties:
+        title:
+          type: string
+          minLength: 1
+          pattern: '\S'
+          example: The Witcher 3
+        genre:
+          type: string
+          minLength: 1
+          pattern: '\S'
+          example: RPG
+        platform:
+          type: string
+          minLength: 1
+          pattern: '\S'
+          example: PC
+        rating:
+          type: number
+          nullable: true
+          minimum: 0
+          maximum: 10
+          example: 10
+        status:
+          type: string
+          enum: [planned, playing, completed]
+          default: planned
+          example: completed
+
+    Game:
+      allOf:
+        - $ref: '#/components/schemas/GameInput'
+        - type: object
+          required: [id, rating, status]
+          properties:
+            id:
+              type: string
+              format: uuid
+
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+
+  requestBodies:
+    GameBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/GameInput'
+
+  responses:
+    BadRequest:
+      description: Некорректные данные
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error: title is required
+
+    NotFound:
+      description: Игра не найдена
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error: Game not found

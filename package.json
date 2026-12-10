@@ -1,0 +1,28 @@
+{
+  "name": "gamevault-backend",
+  "version": "1.0.0",
+  "description": "GameVault - REST API for video game collection. DevOps Lab 6",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test",
+    "start": "node src/server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OddinTorra/gamevault-backend.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/OddinTorra/gamevault-backend/issues"
+  },
+  "homepage": "https://github.com/OddinTorra/gamevault-backend#readme",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "supertest": "^7.3.2"
+  }
+}
